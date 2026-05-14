@@ -1,8 +1,3 @@
-/* =============================================== */
-/* ЛАБОРАТОРНАЯ РАБОТА №3 - ЗАДАНИЕ 1              */
-/* Трехколоночный макет с наплывающими блоками      */
-/* =============================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -103,11 +98,34 @@ body {
     font-size: 18px;
 }
 
-.right p {
-    margin-bottom: 10px;
-    font-size: 14px;
-    color: #555;
+/* ===== ДОБАВЛЕНЫ СТИЛИ ДЛЯ МАРКИРОВАННОГО СПИСКА ===== */
+.right ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
 }
+
+.right li {
+    margin-bottom: 10px;      /* как было у .right p */
+    font-size: 14px;          /* как было у .right p */
+    color: #555;              /* как было у .right p */
+    line-height: 1.4;
+    position: relative;
+    padding-left: 15px;
+}
+
+.right li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.right li:last-child {
+    margin-bottom: 0;
+}
+/* ===== КОНЕЦ ДОБАВЛЕННЫХ СТИЛЕЙ ===== */
 
 /* ЦЕНТРАЛЬНЫЙ БЛОК - overflow: hidden */
 .center {
@@ -140,8 +158,8 @@ body {
 .icon {
     position: relative;
     float: left;
-    width: 80px;      /* ширина блока */
-    height: 80px;     /* высота блока */
+    width: 80px;
+    height: 80px;
     margin: 0 12px 20px 0;
     cursor: pointer;
     overflow: hidden;
@@ -150,9 +168,9 @@ body {
 
 /* СТИЛИ ДЛЯ КАРТИНКИ ВНУТРИ ИКОНКИ */
 .icon img {
-    width: 100%;      /* растягиваем по ширине родителя */
-    height: 100%;     /* растягиваем по высоте родителя */
-    object-fit: cover; /* картинка заполняет блок без искажений (обрезает лишнее) */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
 }
 
